@@ -124,6 +124,12 @@ export function App() {
     setFilters((prev) => ({ ...prev, ...newFilters }));
   };
 
+  const isAllTime = !filters.date_from && !filters.date_to;
+  const presetCls = (active: boolean) =>
+    active
+      ? 'px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-medium'
+      : 'px-3 py-1.5 text-slate-500 hover:text-slate-800 rounded-lg text-xs font-medium';
+
   const handleResetFilters = () => {
     setFilters({
       page: 1,
@@ -227,13 +233,13 @@ export function App() {
                   page: 1
                 });
               }}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition-colors"
+              className={presetCls(!isAllTime)}
             >
               Last 30 Days
             </button>
             <button
               onClick={() => handleFilterChange({ date_from: '', date_to: '', page: 1 })}
-              className="px-3 py-1.5 text-slate-500 hover:text-slate-800 text-xs font-medium"
+              className={presetCls(isAllTime)}
             >
               All Time
             </button>

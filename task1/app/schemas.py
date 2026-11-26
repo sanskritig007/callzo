@@ -9,7 +9,6 @@ class EventType(str, Enum):
     CALL_ENDED = "call.ended"
     CALL_FAILED = "call.failed"
 
-
 class WebhookPayload(BaseModel):
     """
     Pydantic schema representing incoming telephony webhook payload.
