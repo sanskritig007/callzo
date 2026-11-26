@@ -169,11 +169,10 @@ export const UsageChart: React.FC<UsageChartProps> = ({
         {/* KPI 1: Minutes */}
         <div
           onClick={() => setActiveMetric('minutes')}
-          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${
-            activeMetric === 'minutes'
+          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${activeMetric === 'minutes'
               ? 'border-emerald-500/50 bg-emerald-50/30 ring-1 ring-emerald-500/20'
               : 'border-slate-100 hover:border-slate-200 bg-slate-50/50'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Call Minutes</span>
@@ -187,11 +186,10 @@ export const UsageChart: React.FC<UsageChartProps> = ({
         {/* KPI 2: Spend */}
         <div
           onClick={() => setActiveMetric('cost')}
-          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${
-            activeMetric === 'cost'
+          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${activeMetric === 'cost'
               ? 'border-blue-500/50 bg-blue-50/30 ring-1 ring-blue-500/20'
               : 'border-slate-100 hover:border-slate-200 bg-slate-50/50'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Total Spend</span>
@@ -205,11 +203,10 @@ export const UsageChart: React.FC<UsageChartProps> = ({
         {/* KPI 3: SMS */}
         <div
           onClick={() => setActiveMetric('sms')}
-          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${
-            activeMetric === 'sms'
+          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${activeMetric === 'sms'
               ? 'border-violet-500/50 bg-violet-50/30 ring-1 ring-violet-500/20'
               : 'border-slate-100 hover:border-slate-200 bg-slate-50/50'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>SMS Dispatched</span>
@@ -223,11 +220,10 @@ export const UsageChart: React.FC<UsageChartProps> = ({
         {/* KPI 4: Signups */}
         <div
           onClick={() => setActiveMetric('signups')}
-          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${
-            activeMetric === 'signups'
+          className={`cursor-pointer p-4 rounded-xl border transition-all text-left ${activeMetric === 'signups'
               ? 'border-amber-500/50 bg-amber-50/30 ring-1 ring-amber-500/20'
               : 'border-slate-100 hover:border-slate-200 bg-slate-50/50'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>New Accounts</span>
@@ -246,11 +242,10 @@ export const UsageChart: React.FC<UsageChartProps> = ({
             <button
               key={metric}
               onClick={() => setActiveMetric(metric)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all capitalize whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-slate-400 ${
-                activeMetric === metric
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all capitalize whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-slate-400 ${activeMetric === metric
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
-              }`}
+                }`}
             >
               {metric === 'cost' ? 'Spend ($)' : metric}
             </button>
@@ -287,11 +282,23 @@ export const UsageChart: React.FC<UsageChartProps> = ({
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
 
             <XAxis
-              dataKey="formattedDate"
+              dataKey="date"
               stroke="#94a3b8"
               fontSize={11}
               tickLine={false}
               axisLine={{ stroke: '#e2e8f0' }}
+              minTickGap={48}
+              tickMargin={10}
+              interval="preserveStartEnd"
+              tickFormatter={(val: string) => {
+                const d = new Date(`${val}T00:00:00`);
+                if (isNaN(d.getTime())) return val;
+                const month = d.toLocaleString('en-US', { month: 'short' });
+                // Long ranges: "Jan '24"; short ranges: "Jan 05"
+                return chartData.length > 120
+                  ? `${month} '${String(d.getFullYear()).slice(2)}`
+                  : `${month} ${String(d.getDate()).padStart(2, '0')}`;
+              }}
             />
 
             <YAxis
